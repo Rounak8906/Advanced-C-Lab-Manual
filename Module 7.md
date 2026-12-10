@@ -16,12 +16,32 @@ Else
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+struct Person {
+    int age;
+    char name[50];
+}per;
+
+int main() {
+    scanf("%d %s",&per.age,per.name);
+    
+    printf("Age:%d\n",per.age);
+    printf("Name:%svaccine:%d\n",per.name,per.age);
+    if (per.age <= 18) {
+        printf("eligibility:no\n");
+    } else {
+        printf("eligibility:yes\n");
+    }
+    
+    return 0;
+}
+```
 
 
 Output:
 
-//paste your output here
+<img width="823" height="255" alt="image" src="https://github.com/user-attachments/assets/2b4c9dc2-96e3-4ae6-8136-f922eb57999f" />
 
 
 Result:
@@ -44,7 +64,37 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+struct Input
+{
+    int x;
+    int y;
+};
+
+struct Output
+{
+    int sum;
+};
+
+struct Output add(struct Input in) 
+{
+    struct Output out;
+    out.sum = in.x + in.y;
+    return out;
+}
+
+int main() {
+    struct Input values;
+    struct Output result;
+    scanf("%d", &values.x);
+    scanf("%d", &values.y);
+    result = add(values);
+    printf("%d\n", result.sum);
+
+    return 0;
+}
+```
 
 
 
@@ -52,7 +102,7 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="1092" height="392" alt="image" src="https://github.com/user-attachments/assets/8757928e-cb09-4b0e-8a57-dc7c12b076b2" />
 
 
 
@@ -86,7 +136,27 @@ Use scanf to input the file name into the name array.
  
 Program:
 
-//type your code here
+```c
+
+#include <stdio.h>
+int main()
+{
+    FILE *fp;
+    char name[20];
+    scanf("%s",name);
+    fp=fopen(name,"w");
+    if(fp==NULL)
+    {
+        printf("error checking");
+    }
+    else
+    {
+        printf("%s File Created Successfully\n%s File Opened\n",name,name);
+    }
+    fclose(fp);
+    printf("%s File Closed\n",name);
+}
+```
 
 
 
@@ -94,7 +164,7 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="1260" height="462" alt="image" src="https://github.com/user-attachments/assets/d6123cce-1996-448a-bd1a-1b4d959ceca9" />
 
 
 
@@ -133,7 +203,37 @@ Use scanf to input the file name into the name array and the number of strings i
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+int main() {
+    char filename[100];
+    char line[100];
+    int n, i;
+    FILE *file;
+    scanf("%s", filename);
+    file = fopen(filename, "w");
+
+    if (file == NULL) 
+    {
+        printf("Error: Could not create %s\n", filename);
+        return 1;
+    }
+    scanf("%d", &n);
+    getchar();
+    for (i = 0; i < n; i++) {
+        fgets(line, sizeof(line), stdin); 
+        fputs(line, file);                
+    }
+
+  
+    fclose(file);
+    printf("%s Opened\n", filename);
+    printf("Data added Successfully\n");
+
+    return 0;
+}
+```
 
 
 
@@ -141,7 +241,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="1052" height="463" alt="image" src="https://github.com/user-attachments/assets/38f10f35-3e7f-4bfc-bc46-527e233abaf2" />
+
 
 
 
@@ -187,7 +288,59 @@ Algorithm:
 
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+#define TOTAL_WORKING_DAYS 84
+#define MAX_DAYS_PER_MONTH 21
+
+struct Student {
+    int regNo;
+    char name[50];
+    int june;
+    int july;
+    int august;
+    int september;
+    int totalPresent;
+    float attendancePercentage;
+    char eligibility[4]; 
+};
+
+int main() {
+    struct Student s;
+    scanf("%d", &s.regNo);
+    scanf("%s", s.name);
+    scanf("%d", &s.june);
+    scanf("%d", &s.july);
+    scanf("%d", &s.august);
+    scanf("%d", &s.september);
+    
+    if (s.june > MAX_DAYS_PER_MONTH || s.july > MAX_DAYS_PER_MONTH ||
+        s.august > MAX_DAYS_PER_MONTH || s.september > MAX_DAYS_PER_MONTH) 
+        {
+        printf("Error: Days present in any month should not exceed 21.\n");
+        return 1;
+    }
+
+    s.totalPresent = s.june + s.july + s.august + s.september;
+    
+    s.attendancePercentage = (s.totalPresent / (float)TOTAL_WORKING_DAYS) * 100;
+    
+    if (s.attendancePercentage > 75.0)
+        sprintf(s.eligibility, "yes");
+    else
+        sprintf(s.eligibility, "no");
+        
+    printf("Reg.no:%d\n", s.regNo);
+    printf("Name:%s\n", s.name);
+    printf("Total.No.of.present days:%d\n", s.totalPresent);
+    printf("Attendence:%.2f\n", s.attendancePercentage);
+    printf("eligibility:%s\n", s.eligibility);
+
+    return 0;
+}
+
+```
 
 
 
@@ -195,7 +348,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="1057" height="532" alt="image" src="https://github.com/user-attachments/assets/03dccbcc-f18a-4f6b-b1e8-74a181f70855" />
+
 
 
 

@@ -15,11 +15,30 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
+struct Node
+{
+  int data;
+  struct Node *next;
+}*head;
+void display()
+{
+  struct Node *p;
+  p=head;
+  while(p!=NULL)
+  {
+    printf("%d\n",p->data);
+    p=p->next;
+  }
+}
+
+```
 Output:
 
-//paste your output here
+<img width="222" height="291" alt="image" src="https://github.com/user-attachments/assets/3f8c5e66-5226-47af-9194-3f11247bd2d9" />
 
 
 Result:
@@ -40,11 +59,31 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
+struct Node
+{
+int data;
+struct Node *next;
+}*head;
+void pop()
+{
+  if(head==NULL)
+  {
+    printf("stack is empty");
+  }
+  else
+  {
+    head=head->next;
+  }
+}
+
+```
 Output:
 
-//paste your output here
+<img width="715" height="501" alt="image" src="https://github.com/user-attachments/assets/2618fee2-3e53-4f4d-a8f9-9a77dbbe9395" />
 
 
 
@@ -64,11 +103,35 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
+struct Node
+{
+  char data;
+  struct Node *next;
+}*front=NULL,*rear=NULL;
+void display()
+{
+  if(front==NULL)
+  {
+    printf("queue is empty");
+  }
+  else
+  {
+    printf("queue elements:\n");
+    while(front!=NULL)
+    {
+      printf("%c\n",front->data);
+      front=front->next;
+    }
+  }
+}
+```
 Output:
 
-//paste your output here
+<img width="436" height="467" alt="image" src="https://github.com/user-attachments/assets/8ad55dcc-7e43-411b-bba8-7a1376cd42a4" />
 
 Result:
 Thus, the program to display queue elements using linked list is verified successfully.
@@ -90,11 +153,35 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
+struct Node
+{
+  int data;
+  struct Node *next;
+}*front=NULL,*rear=NULL;
+void enqueue(int data)
+{
+  struct Node *p=(struct Node*)malloc(sizeof(struct Node));
+  p->data=data;
+  p->next=NULL;
+  if(front==NULL)
+  {
+    front=rear=p;
+  }
+  else
+  {
+    rear->next=p;
+    rear=p;
+  }
+}
+
+```
 Output:
 
-//paste your output here
+<img width="451" height="480" alt="image" src="https://github.com/user-attachments/assets/269c9c26-f474-42f7-b3c8-0670d663c086" />
 
 Result:
 Thus, the program to insert elements in queue using linked list is verified successfully.
@@ -117,11 +204,24 @@ o	If the queue is not empty, return the data stored in the front node of the lin
 
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
+struct Node
+{
+   char data;
+   struct Node *next;
+}*front=NULL,*rear=NULL;
+void peek()
+{
+    printf("%c",front->data);
+}
+
+```
 Output:
 
-//paste your output here
+<img width="553" height="672" alt="image" src="https://github.com/user-attachments/assets/1cbabf38-0c0f-4ff6-8655-587c15218684" />
 
 
 
